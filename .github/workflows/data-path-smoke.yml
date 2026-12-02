@@ -4,6 +4,9 @@ name: data-path-smoke
 # can never silently break. Needs the HF_TOKEN repo secret (read-only token);
 # skips cleanly where the secret is unavailable (e.g. forks).
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -12,15 +15,13 @@ on:
       - "requirements.txt"
       - ".github/workflows/data-path-smoke.yml"
   schedule:
-    - cron: "0 6 * * 1"   # Mondays 06:00 UTC — catches upstream drift weekly
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC — catches upstream drift weekly
   workflow_dispatch:
 
 jobs:
   run-notebook-03:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    env:
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +29,8 @@ jobs:
           python-version: "3.11"
       - name: Skip if no token (forks)
         id: gate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           if [ -z "$HF_TOKEN" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -42,6 +45,8 @@ jobs:
           pip install nbformat nbclient ipykernel
       - name: Execute notebook 03 against the live release
         if: steps.gate.outputs.skip == 'false'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python - <<'PY'
           import nbformat
