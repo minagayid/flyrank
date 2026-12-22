@@ -1,5 +1,7 @@
 # FlyRank ML Internship — Starter Repo
 
+[Explore the deliverables](#what-you-get) · [Explore the transcript study](#human-transcript-coding-status-study) · [See related projects](#consolidated-projects)
+
 **Applied Search Intelligence: Google Search Ranking & Discoverability**
 
 The public portfolio includes a compact Mina AI chat. It uses the private Oracle LLM only through a server-side, rate-limited bridge when configured; credentials never enter the browser. If the bridge is unavailable, the assistant answers from a small public-safe fallback.
