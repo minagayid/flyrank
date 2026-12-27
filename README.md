@@ -13,6 +13,10 @@ no private client data, no setup headaches.
 
 ---
 
+![FlyRank quick reference showing how to run the sample pipeline](docs/previews/quick-reference.jpg)
+
+*Quick reference · Save [the interactive guide](docs/previews/guide.html) and open it locally to copy the example. Follow the setup steps below first.*
+
 ## Reproduce the search experiment
 
 ```mermaid
