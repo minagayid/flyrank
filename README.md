@@ -1,17 +1,10 @@
-# FlyRank ML Internship — Starter Repo
+# FlyRank · Search ranking experiments
 
 [Explore the deliverables](#what-you-get) · [Explore the transcript study](#human-transcript-coding-status-study) · [See related projects](#consolidated-projects)
 
 **Applied Search Intelligence: Google Search Ranking & Discoverability**
 
-The public portfolio includes a compact Mina AI chat. It uses the private Oracle LLM only through a server-side, rate-limited bridge when configured; credentials never enter the browser. If the bridge is unavailable, the assistant answers from a small public-safe fallback.
-
-This is the starting point for the FlyRank ML Internship. You **clone it into your own public
-repo** (one click — *Use this template*), build everything there, and submit that repo URL on
-each assignment in your portal — it's your workspace, your submission, and your portfolio all
-at once. The rhythm is simple: do the work, commit it, submit on the card. Done.
-
-Everything here runs on a small **anonymized** slice of real FlyRank search data. No credentials,
+This internship project explores which page features help predict search visibility. The starter pipeline runs on a small **anonymized** slice of real FlyRank search data. No credentials,
 no private client data, no setup headaches.
 
 > **New here?** Two reads: **[SETUP.md](SETUP.md)** (GitHub, Colab, and data access — ten
@@ -20,25 +13,37 @@ no private client data, no setup headaches.
 
 ---
 
-## Quickstart — first win in 2 minutes
+## Reproduce the search experiment
+
+```mermaid
+flowchart LR
+    A["Anonymized pages"] --> B["Features"] --> C["Baseline score"]
+    C --> D["Model comparison"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Open the first notebook below to inspect the sample. Then run the local pipeline and compare its outputs with the baseline before changing any features. The larger warehouse has separate access requirements.
+
+## Quickstart
 
 The fastest path is Google Colab (one click, zero install). Open Notebook 1 and run all cells:
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/flyrank-bih/flyrank-ml-internship-starter/blob/main/notebooks/01_first_look_and_discovery.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/minagayid/flyrank/blob/main/notebooks/01_first_look_and_discovery.ipynb)
  **Week 1 — Run it, then discover a real truth yourself**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/flyrank-bih/flyrank-ml-internship-starter/blob/main/notebooks/02_your_first_readable_model.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/minagayid/flyrank/blob/main/notebooks/02_your_first_readable_model.ipynb)
  **Week 2 — The model is just a rule you can read**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/flyrank-bih/flyrank-ml-internship-starter/blob/main/notebooks/03_working_with_the_full_release.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/minagayid/flyrank/blob/main/notebooks/03_working_with_the_full_release.ipynb)
  **Weeks 3+ — The full release (~79M rows) via DuckDB, no download needed** — hosted at
- [`FlyRank/internship-warehouse`](https://huggingface.co/datasets/FlyRank/internship-warehouse) (gated: request access + accept the data-use terms, approval is instant)
+ [`FlyRank/internship-warehouse`](https://huggingface.co/datasets/FlyRank/internship-warehouse) (gated: request access + accept the data-use terms, approval is required)
 
 ### Prefer local?
 
 ```bash
-git clone <this-repo-url>
-cd flyrank-ml-internship-starter
+git clone https://github.com/minagayid/flyrank.git
+cd flyrank
 pip install -r requirements.txt          # or: uv pip install -r requirements.txt
 python scripts/run_all.py
 ```
@@ -111,22 +116,9 @@ The `.gitignore` blocks datasets by default, and CI fails any commit that includ
 
 ---
 
-## Assignments & schedule
+## Assignment resources
 
-Weekly assignments, live events, and the capstone live on **your portal board** (your
-enrollment email has your access link). This repo is the shared technical foundation they all
-build on — and the `skills/` folder here is the instruction library for your AI assistant
-(start at [skills/README.md](skills/README.md)).
-
-**First time with GitHub?** You need exactly four things (full walkthrough: [SETUP.md](SETUP.md)):
-1. A free account at github.com.
-2. Your own copy of this repo: **Use this template → Create a new repository** → public.
-   (One click — brings the notebooks, `work/`, and the CI leak-guard with it.)
-3. In Colab: *File → Save a copy in GitHub* → pick your copy, branch `main` (Colab handles auth).
-4. That's your submission repo — share its **github.com/you/your-repo** URL with Assignment 1
-   (never a colab.research.google.com or drive.google.com link).
-
----
+See [SETUP.md](SETUP.md) for the original internship workflow and [skills/README.md](skills/README.md) for the project instructions. Keep the source data out of Git history.
 
 *Track leads: Mirza Ašćerić (ML) · Hole (data engineering). Code under MIT (see `LICENSE`); data under `DATA_USE.md`.*
 
