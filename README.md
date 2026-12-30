@@ -48,11 +48,13 @@ The fastest path is Google Colab (one click, zero install). Open Notebook 1 and 
 ```bash
 git clone https://github.com/minagayid/flyrank.git
 cd flyrank
-pip install -r requirements.txt          # or: uv pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate  # PowerShell users can run .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python scripts/run_all.py
 ```
 
-That runs the whole pipeline on the bundled sample and writes results to `outputs/`.
+The pipeline runs on the bundled sample. Inspect `outputs/summary.json` for the row count, best model and links to generated outputs.
 
 ---
 
